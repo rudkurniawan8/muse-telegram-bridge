@@ -9,7 +9,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "muse-relay-db",
-    "database_id": "00000000-0000-0000-0000-000000000000"
+    "database_id": "69dbb69f-d744-444f-95b5-272106dd46b2"
   }],
   "triggers": { "crons": ["2,7,12,17,22,27,32,37,42,47,52,57 * * * *"] }
 }
