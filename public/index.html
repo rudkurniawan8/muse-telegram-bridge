@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muse Relay · Telegram 分流管理</title>
+<title>Muse Relay · Pengelola Telegram</title>
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/panel.js"></script>
 </head>
@@ -17,7 +17,7 @@
 <symbol id="botsIcon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="4"/><path d="M12 7V3H9M8 13v2m8-2v2"/></symbol>
 <symbol id="exitIcon" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5m-1-8h12m-5-5 5 5-5 5"/></symbol>
 </svg>
-<p id="loading" role="status">正在加载管理面板…</p>
+<p id="loading" role="status">Memuat panel admin…</p>
 <main id="login" hidden>
   <section class="loginBox">
     <div class="brand"><svg><use href="#plane"/></svg>Muse <i>Relay</i></div>
@@ -27,13 +27,13 @@
       <circle cx="125" cy="39" r="5"/><circle cx="306" cy="63" r="4"/>
       <g transform="translate(168 31) rotate(-9)"><use href="#plane" width="70" height="70"/></g>
     </svg>
-    <h1>登录管理面板</h1>
-    <p>管理 Telegram 机器人、Muse 和消息分流规则。</p>
+    <h1>Masuk panel admin</h1>
+    <p>Kelola bot Telegram, Muse, dan aturan pembagian pesan.</p>
     <form id="loginForm">
-      <label for="password">管理密码</label>
-      <input id="password" type="password" autocomplete="current-password" required placeholder="输入管理员密码">
+      <label for="password">Password admin</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password admin">
       <p id="loginError" class="error" role="alert"></p>
-      <button class="primary wide">登录</button>
+      <button class="primary wide">Masuk</button>
     </form>
   </section>
 </main>
@@ -41,198 +41,198 @@
   <aside>
     <div class="brand"><svg><use href="#plane"/></svg>Muse <i>Relay</i></div>
     <div class="modules">
-      <button id="myMuses" aria-current="true"><svg><use href="#plane"/></svg>我的 Muse</button>
-      <button id="myGroups"><svg><use href="#branch"/></svg>群聊设置</button>
+      <button id="myMuses" aria-current="true"><svg><use href="#plane"/></svg>Muse saya</button>
+      <button id="myGroups"><svg><use href="#branch"/></svg>Pengaturan grup</button>
     </div>
-    <button class="new" id="new"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>新建 Muse</button>
-    <div class="asideLabel" id="museLabel">助手列表 <span id="count"></span></div>
-    <nav id="list" aria-label="切换 Muse"></nav>
-    <div class="asideLabel" id="chatLabel" hidden>已发现的群聊 <span id="chatCount"></span></div>
-    <nav id="chatList" aria-label="切换群聊" hidden></nav>
+    <button class="new" id="new"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Muse baru</button>
+    <div class="asideLabel" id="museLabel">Daftar asisten <span id="count"></span></div>
+    <nav id="list" aria-label="Ganti Muse"></nav>
+    <div class="asideLabel" id="chatLabel" hidden>Grup terdeteksi <span id="chatCount"></span></div>
+    <nav id="chatList" aria-label="Ganti grup" hidden></nav>
     <div class="foot">
-      <button id="bots"><svg class="icon" aria-hidden="true"><use href="#botsIcon"/></svg><span>Telegram </span>机器人</button>
-      <button id="logout"><svg class="icon" aria-hidden="true"><use href="#exitIcon"/></svg>退出登录</button>
+      <button id="bots"><svg class="icon" aria-hidden="true"><use href="#botsIcon"/></svg><span>Telegram </span>Bot</button>
+      <button id="logout"><svg class="icon" aria-hidden="true"><use href="#exitIcon"/></svg>Keluar</button>
     </div>
   </aside>
   <main class="workspace" id="assistants">
-    <header><div class="crumb"><svg><use href="#plane"/></svg>我的 Muse <span>/</span> <b id="current"></b></div>
-      <div class="actions"><button id="help">接入说明</button><button form="editor" class="primary" id="save">保存更改</button></div>
+    <header><div class="crumb"><svg><use href="#plane"/></svg>Muse saya <span>/</span> <b id="current"></b></div>
+      <div class="actions"><button id="help">Petunjuk akses</button><button form="editor" class="primary" id="save">Simpan perubahan</button></div>
     </header>
     <div class="inner">
-      <div class="title"><h1 id="title"></h1><label class="toggle"><input type="checkbox" id="enabled" form="editor" aria-label="启用 Muse" role="switch"><span></span><b id="enabledText"></b></label></div>
+      <div class="title"><h1 id="title"></h1><label class="toggle"><input type="checkbox" id="enabled" form="editor" aria-label="Aktifkan Muse" role="switch"><span></span><b id="enabledText"></b></label></div>
       <div class="tabs" id="tabs">
-        <button data-tab="profile" aria-pressed="true">资料与角色</button>
-        <button data-tab="access">访问与附件</button>
-        <button data-tab="tools" id="toolsTab">运行与密钥</button>
+        <button data-tab="profile" aria-pressed="true">Profil & peran</button>
+        <button data-tab="access">Akses & lampiran</button>
+        <button data-tab="tools" id="toolsTab">Status & kunci</button>
       </div>
       <div class="columns" id="editorLayout">
         <form id="editor">
           <section data-page="profile">
-            <h2>基本信息</h2>
-            <div class="row"><label>名称<input id="name" required maxlength="48" placeholder="例如 用户反馈"></label>
-              <label>Telegram 机器人<select id="bot" required></select></label></div>
-            <button type="button" class="link" id="connect"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>连接另一个机器人</button>
+            <h2>Info dasar</h2>
+            <div class="row"><label>Nama<input id="name" required maxlength="48" placeholder="mis. Masukan pengguna"></label>
+              <label>Bot Telegram<select id="bot" required></select></label></div>
+            <button type="button" class="link" id="connect"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Hubungkan bot lain</button>
           </section>
           <section data-page="access" hidden>
-            <h2>谁可以发消息</h2>
-            <div class="row"><label>私聊<select id="dm"><option value="off">关闭</option><option value="list">仅白名单用户</option><option value="public">所有用户</option></select></label>
-              <label>群聊<select id="groupMode"><option value="off">关闭</option><option value="list">仅白名单用户</option><option value="public">所有群成员</option></select></label></div>
-            <label id="userField">用户白名单<input id="users" placeholder="填写 Telegram 数字用户 ID，多个用逗号分隔"></label>
+            <h2>Siapa yang boleh mengirim pesan</h2>
+            <div class="row"><label>Chat pribadi<select id="dm"><option value="off">Mati</option><option value="list">Hanya whitelist</option><option value="public">Semua pengguna</option></select></label>
+              <label>Grup<select id="groupMode"><option value="off">Mati</option><option value="list">Hanya whitelist</option><option value="public">Semua anggota grup</option></select></label></div>
+            <label id="userField">Whitelist pengguna<input id="users" placeholder="ID pengguna Telegram (angka), pisahkan dengan koma"></label>
             <div id="groupField">
-              <label>可用群聊<select id="scope"><option value="all">机器人所在的所有群</option><option value="some">仅选中的群聊</option></select></label>
+              <label>Grup yang diizinkan<select id="scope"><option value="all">Semua grup tempat bot berada</option><option value="some">Hanya grup terpilih</option></select></label>
               <div id="groupChoices" hidden></div>
-              <small>在「群聊设置」中选择读取范围、配置群规和智能群管。</small>
+              <small>Atur cakupan baca, aturan grup, dan moderasi pintar di “Pengaturan grup”.</small>
             </div>
-            <div class="order"><label>优先级<input type="number" id="priority" required min="0" max="100" value="50"></label>
-              <small>指定群优先，其次是用户白名单。同等范围按优先级从高到低匹配，平局时先建的 Muse 优先。</small></div>
+            <div class="order"><label>Prioritas<input type="number" id="priority" required min="0" max="100" value="50"></label>
+              <small>Grup terpilih didahulukan, lalu whitelist pengguna. Dalam cakupan sama, prioritas tertinggi menang; seri dimenangkan Muse yang dibuat lebih dulu.</small></div>
           </section>
           <section data-page="access" hidden>
-            <label>附件收发<select id="attachments"><option value="off">关闭 · 仅文字</option><option value="on">开启 · 接收媒体与文件，发送图片或文档</option></select>
-              <small>接收上限 20 MiB，每次完成任务可发 1 个不超过 8 MiB 的附件。启用前请用「接入说明」更新 Muse 钩子。</small>
+            <label>Kirim-terima lampiran<select id="attachments"><option value="off">Mati · teks saja</option><option value="on">Nyala · terima media & file, kirim gambar/dokumen</option></select>
+              <small>Batas terima 20 MiB; tiap tugas selesai boleh kirim 1 lampiran maks 8 MiB. Sebelum mengaktifkan, perbarui hook Muse lewat “Petunjuk akses”.</small>
             </label>
           </section>
           <section data-page="profile">
-            <div class="between"><h2>角色提示词</h2><button type="button" class="link" id="template">使用反馈客服模板</button></div>
-            <textarea id="prompt" rows="7" maxlength="6000" aria-label="角色提示词" placeholder="描述这个 Muse 的职责、语气和处理流程。留空时沿用它原来的行为。"></textarea>
-            <div class="between"><small>每次领取任务时传入 system_prompt。请勿填入密钥。</small><small id="length"></small></div>
+            <div class="between"><h2>Prompt peran</h2><button type="button" class="link" id="template">Pakai template CS masukan</button></div>
+            <textarea id="prompt" rows="7" maxlength="6000" aria-label="Prompt peran" placeholder="Jelaskan tugas, nada, dan alur kerja Muse ini. Kosongkan untuk perilaku bawaan."></textarea>
+            <div class="between"><small>Dikirim sebagai system_prompt tiap tugas diambil. Jangan isi kunci rahasia.</small><small id="length"></small></div>
           </section>
-          <section id="runtime" data-page="tools" hidden><div class="between"><h2>运行状态</h2><button type="button" id="refresh" class="link"><svg class="icon" aria-hidden="true"><use href="#refreshIcon"/></svg>刷新</button></div>
-            <dl><div><dt>最近轮询</dt><dd id="last"></dd></div><div><dt>待处理</dt><dd id="pending"></dd></div><div><dt>已完成记录</dt><dd id="done"></dd></div></dl>
-            <small>仅统计仍保留的任务。最近轮询记录带凭据的领取请求，约每分钟更新。空闲时的无密钥检测不计入。</small>
+          <section id="runtime" data-page="tools" hidden><div class="between"><h2>Status jalan</h2><button type="button" id="refresh" class="link"><svg class="icon" aria-hidden="true"><use href="#refreshIcon"/></svg>Segarkan</button></div>
+            <dl><div><dt>Poll terakhir</dt><dd id="last"></dd></div><div><dt>Menunggu</dt><dd id="pending"></dd></div><div><dt>Selesai</dt><dd id="done"></dd></div></dl>
+            <small>Hanya tugas yang masih tersimpan. Poll terakhir mencatat permintaan berkredensial, diperbarui ±tiap menit. Cek tanpa kunci saat idle tidak dihitung.</small>
           </section>
           <section id="keys" data-page="tools" hidden>
-            <h2>接入密钥</h2><p>修改或重置后，旧密钥立即失效。请同步更新对应 Muse 的连接器。</p>
+            <h2>Kunci akses</h2><p>Setelah diubah/direset, kunci lama langsung tidak berlaku. Perbarui juga konektor Muse terkait.</p>
             <div class="actions">
-              <button type="button" id="manageKey">查看、复制或修改</button>
-              <button type="button" id="rotate">随机重置</button>
+              <button type="button" id="manageKey">Lihat, salin, atau ubah</button>
+              <button type="button" id="rotate">Reset acak</button>
             </div>
           </section>
-          <div class="between bottom"><button type="button" id="remove" class="danger">删除 Muse</button><button class="primary" id="saveBottom">保存更改</button></div>
+          <div class="between bottom"><button type="button" id="remove" class="danger">Hapus Muse</button><button class="primary" id="saveBottom">Simpan perubahan</button></div>
         </form>
         <div class="side">
           <section class="route">
-            <h2>分流预览</h2>
+            <h2>Pratinjau pembagian</h2>
             <div class="tg"><svg><use href="#plane"/></svg><b id="tgName"></b></div>
             <div class="rails"><div id="dmPreview"></div><div id="groupPreview"></div></div>
             <div class="destination"><svg><use href="#branch"/></svg><b id="dest"></b></div>
             <small id="summary"></small>
           </section>
-          <p class="note">共用一个机器人时，每条消息只交给一个 Muse。要让同一用户分别私聊两个 Muse，请连接第二个机器人。</p>
+          <p class="note">Satu bot bersama: tiap pesan hanya ke satu Muse. Agar satu pengguna bisa chat pribadi dengan dua Muse, hubungkan bot kedua.</p>
         </div>
       </div>
     </div>
   </main>
   <main class="workspace" id="groupPage" hidden>
     <header>
-      <div class="crumb"><svg><use href="#branch"/></svg>群聊设置</div>
-      <div class="actions"><button id="ownerSettings">全局权限</button><button id="scan">探测群聊</button><button id="saveGroup" class="primary">保存设置</button></div>
+      <div class="crumb"><svg><use href="#branch"/></svg>Pengaturan grup</div>
+      <div class="actions"><button id="ownerSettings">Izin global</button><button id="scan">Deteksi grup</button><button id="saveGroup" class="primary">Simpan pengaturan</button></div>
     </header>
     <div class="inner">
       <p id="scanStatus" role="status" hidden></p>
       <section id="emptyGroups">
-        <svg><use href="#branch"/></svg><h1>发现机器人所在的群聊</h1>
-        <p>点击「探测群聊」，检查已有群记录、机器人身份和发言权限。</p>
-        <button id="startScan" class="primary">探测群聊</button>
+        <svg><use href="#branch"/></svg><h1>Temukan grup tempat bot berada</h1>
+        <p>Ketuk “Deteksi grup” untuk memeriksa catatan grup, identitas bot, dan izin bicara.</p>
+        <button id="startScan" class="primary">Deteksi grup</button>
       </section>
       <div id="groupDetail" hidden>
-        <div class="title"><div><h1 id="chatTitle"></h1><small id="chatId"></small></div><button id="refreshGroup">刷新权限</button></div>
+        <div class="title"><div><h1 id="chatTitle"></h1><small id="chatId"></small></div><button id="refreshGroup">Segarkan izin</button></div>
         <div class="tabs" id="groupTabs">
-          <button data-view="chat" aria-pressed="true">接话与权限</button>
-          <button data-view="rules">提示词与群规</button>
-          <button data-view="guard">智能群管</button>
+          <button data-view="chat" aria-pressed="true">Balasan & izin</button>
+          <button data-view="rules">Prompt & aturan grup</button>
+          <button data-view="guard">Moderasi pintar</button>
         </div>
-        <section data-group="chat" class="permissions"><h2>机器人权限</h2><div id="botRights"></div></section>
+        <section data-group="chat" class="permissions"><h2>Izin bot</h2><div id="botRights"></div></section>
         <section data-group="chat" class="collab">
-          <h2>助手如何接话</h2>
+          <h2>Cara asisten membalas</h2>
           <div class="modes" id="modes">
-            <button data-mode="solo">独立回复<small>只回应用户，不共享回复</small></button>
-            <button data-mode="context">自由接话<small>共享上下文，每条消息一位助手回应</small></button>
-            <button data-mode="auto">自动讨论<small>用户发起后，助手轮流补充</small></button>
+            <button data-mode="solo">Balas mandiri<small>Hanya menjawab pengguna, balasan tidak dibagi</small></button>
+            <button data-mode="context">Balas bebas<small>Konteks bersama, satu asisten per pesan</small></button>
+            <button data-mode="auto">Diskusi otomatis<small>Setelah pengguna memulai, asisten bergantian menanggapi</small></button>
           </div>
           <div id="participants">
-            <label class="reading">读取范围<select id="reading"><option value="all">全部群消息 · 不必 @</option><option value="direct">仅点名或回复 · 互看助手回答</option></select></label>
+            <label class="reading">Cakupan baca<select id="reading"><option value="all">Semua pesan grup · tanpa @</option><option value="direct">Hanya mention/balasan · asisten saling melihat jawaban</option></select></label>
             <small id="readInfo"></small>
-            <h3>参与助手</h3><p>沿用各助手的用户白名单。共享同话题近 6 小时最多 8 条助手回答。</p>
+            <h3>Asisten peserta</h3><p>Mengikuti whitelist tiap asisten. Berbagi maks 8 jawaban asisten dalam topik sama selama 6 jam terakhir.</p>
             <div id="speakers"></div>
             <div id="discussion">
-              <label>总发言次数<select id="turns"><option value="2">2 次</option><option value="3" selected>3 次</option><option value="4">4 次</option><option value="5">5 次</option><option value="6">6 次</option></select></label>
+              <label>Total giliran bicara<select id="turns"><option value="2">2 kali</option><option value="3" selected>3 kali</option><option value="4">4 kali</option><option value="5">5 kali</option><option value="6">6 kali</option></select></label>
               <div class="sequence" id="sequence"></div>
-              <small>从首位接话的助手开始，按列表顺序轮换。首答计入总数，10 分钟内结束。跳过无权服务该用户的助手。每次接话都会消耗 Muse 额度。</small>
+              <small>Mulai dari asisten pertama yang membalas, bergiliran sesuai urutan daftar. Balasan pertama ikut dihitung, selesai dalam 10 menit. Asisten tanpa hak melayani pengguna dilewati. Tiap balasan memakai kuota Muse.</small>
             </div>
           </div>
         </section>
         <section data-group="rules" id="guidance" hidden>
-          <h2>本群专属提示词</h2>
-          <p>每位 Muse 都会收到群名、群 ID 和话题 ID。这里的提示词会追加到各自的角色设定中，仅在本群生效。</p>
-          <textarea id="groupPrompt" aria-label="本群专属提示词" rows="5" maxlength="6000" placeholder="例如，这是摄影交流群。点评时先说构图，再给出具体的拍摄建议。"></textarea>
-          <div class="between"><h2>群规与处理方式</h2><button class="link" id="ruleTemplate">填入示例</button></div>
-          <p>写清违规条件、例外和对应操作。群规对所有助手生效，只有指定的群管能自动处理违规。全局账号可单独下达指令。</p>
-          <textarea id="groupRules" aria-label="群规与处理方式" rows="6" maxlength="6000" placeholder="例如，允许分享作品链接。删除明确的刷单广告，无法确定时不处理。"></textarea>
-          <small>留空时不追加相应内容。请勿填写密钥或私人信息。</small>
+          <h2>Prompt khusus grup ini</h2>
+          <p>Tiap Muse menerima nama grup, ID grup, dan ID topik. Prompt ini ditambahkan ke peran masing-masing, hanya berlaku di grup ini.</p>
+          <textarea id="groupPrompt" aria-label="Prompt khusus grup ini" rows="5" maxlength="6000" placeholder="mis. Ini grup fotografi. Saat mengomentari, bahas komposisi dulu, lalu beri saran pemotretan konkret."></textarea>
+          <div class="between"><h2>Aturan grup & penanganannya</h2><button class="link" id="ruleTemplate">Isi contoh</button></div>
+          <p>Tulis jelas kondisi pelanggaran, pengecualian, dan tindakannya. Aturan berlaku untuk semua asisten; hanya moderator terpilih yang bisa menindak otomatis. Akun global bisa memberi perintah sendiri.</p>
+          <textarea id="groupRules" aria-label="Aturan grup & penanganannya" rows="6" maxlength="6000" placeholder="mis. Berbagi tautan karya boleh. Hapus iklan order fiktif yang jelas; bila ragu, jangan tindak."></textarea>
+          <small>Kosong berarti tidak ada tambahan. Jangan isi kunci atau info pribadi.</small>
         </section>
         <section data-group="guard" id="guard" hidden>
-          <div class="between"><h2>值班 Muse</h2><button class="link" id="editRules">编辑群规</button></div>
-          <p>普通群消息优先交给值班助手，仍按白名单过滤。点名其他机器人时沿用原分流。请先用「接入说明」更新助手钩子。</p>
-          <select id="moderator" aria-label="值班 Muse"></select>
+          <div class="between"><h2>Muse jaga</h2><button class="link" id="editRules">Ubah aturan grup</button></div>
+          <p>Pesan grup biasa diprioritaskan ke asisten jaga, tetap tersaring whitelist. Mention bot lain mengikuti pembagian asal. Perbarui hook asisten dulu lewat “Petunjuk akses”.</p>
+          <select id="moderator" aria-label="Muse jaga"></select>
           <small id="guardHint"></small>
           <div id="guardOptions" hidden>
             <div id="guardActions"></div>
-            <p id="banWarning" hidden>超级群封禁会一并删除该成员的历史消息，解封也无法恢复。普通群会将成员移出。</p>
-            <small>每条消息最多执行一项，仅针对当前消息或发言人。保护群主、管理员、机器人和已受限成员。</small>
+            <p id="banWarning" hidden>Ban di supergroup ikut menghapus riwayat pesan anggota itu dan tidak bisa dipulihkan. Di grup biasa, anggota dikeluarkan.</p>
+            <small>Maks satu tindakan per pesan, hanya untuk pesan/pengirim saat ini. Pemilik grup, admin, bot, dan anggota terbatas dilindungi.</small>
           </div>
         </section>
         <section data-group="guard" class="collab" hidden>
-          <div class="between"><h2>近期操作</h2><button id="loadLog" class="link"><svg class="icon" aria-hidden="true"><use href="#refreshIcon"/></svg>刷新记录</button></div>
-          <small>保留 30 天，显示最近 30 条。结果未确认时请到 Telegram 核实。</small>
+          <div class="between"><h2>Tindakan terakhir</h2><button id="loadLog" class="link"><svg class="icon" aria-hidden="true"><use href="#refreshIcon"/></svg>Segarkan catatan</button></div>
+          <small>Disimpan 30 hari, menampilkan 30 terakhir. Bila hasil belum pasti, periksa di Telegram.</small>
           <div id="modLog" aria-live="polite"></div>
         </section>
-        <div class="between bottom" id="groupFooter"><small id="groupHint"></small><button class="primary" id="applyGroup">保存设置</button></div>
+        <div class="between bottom" id="groupFooter"><small id="groupHint"></small><button class="primary" id="applyGroup">Simpan pengaturan</button></div>
       </div>
-      <details id="findHelp"><summary>没有找到群聊？</summary>
-        <p>Telegram 不提供完整的历史群列表。请在目标群发送以下任一命令，再点击「探测群聊」。命令只登记群聊，不唤醒助手。</p>
+      <details id="findHelp"><summary>Grup tidak ditemukan?</summary>
+        <p>Telegram tidak menyediakan daftar grup lama yang lengkap. Kirim salah satu perintah berikut di grup tujuan, lalu ketuk “Deteksi grup”. Perintah hanya mendaftarkan grup, tidak membangunkan asisten.</p>
         <div id="scanCommands"></div>
-        <form id="manualGroup"><label>也可以使用已知的群 ID<input id="manualId" placeholder="例如 -1001234567890" pattern="-[1-9][0-9]{0,15}" required></label><button>查找群聊</button></form>
-        <small>探测会为已绑定本面板的机器人补订入群、退群和身份变化通知，不会发送群消息。</small>
+        <form id="manualGroup"><label>Atau pakai ID grup yang diketahui<input id="manualId" placeholder="mis. -1001234567890" pattern="-[1-9][0-9]{0,15}" required></label><button>Cari grup</button></form>
+        <small>Deteksi melengkapi notifikasi masuk/keluar grup dan perubahan identitas untuk bot yang terikat panel ini; tidak mengirim pesan grup.</small>
       </details>
     </div>
   </main>
 </div>
 <dialog id="dialog" aria-labelledby="modalTitle">
-  <div class="between dialogTitle"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <div class="between dialogTitle"><h2 id="modalTitle"></h2><button id="close" aria-label="Mati"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
   <form id="ownerForm" hidden>
-    <label>Telegram 数字用户 ID<input id="ownerId" inputmode="numeric" pattern="[1-9][0-9]{0,15}" autocomplete="off" placeholder="留空并保存可解除绑定"></label>
-    <small>私聊已连接的机器人发送 /muse_id，核对自己的 ID。仅可绑定一个账号。</small>
-    <p>所有机器人都认这个账号。本人在群内回复目标消息，发送「封禁他」「禁言他」或「删除这条消息」，也可用 /ban、/mute 或 /delete。禁言持续 1 小时。</p>
-    <p>直接指令不需要开启智能群管或 Muse，机器人须有相应管理员权限。超级群封禁会清除该成员的历史消息，无法恢复。</p>
-    <div class="actions"><button class="primary">保存全局权限</button></div>
+    <label>ID pengguna Telegram (angka)<input id="ownerId" inputmode="numeric" pattern="[1-9][0-9]{0,15}" autocomplete="off" placeholder="Kosongkan lalu simpan untuk melepas ikatan"></label>
+    <small>Chat pribadi bot yang terhubung, kirim /muse_id untuk memeriksa ID-mu. Hanya satu akun yang bisa diikat.</small>
+    <p>Semua bot mengenali akun ini. Di grup, balas pesan target lalu kirim perintah ban/mute/hapus, atau pakai /ban, /mute, /delete. Mute berlangsung 1 jam.</p>
+    <p>Perintah langsung tidak butuh moderasi pintar atau Muse; bot harus punya izin admin terkait. Ban supergroup menghapus riwayat pesan anggota dan tidak bisa dipulihkan.</p>
+    <div class="actions"><button class="primary">Simpan izin global</button></div>
   </form>
   <div id="botPanel" hidden>
     <div id="botList"></div>
     <form id="addBot">
-      <label>BotFather Token<input id="token" type="password" required autocomplete="off" placeholder="粘贴新机器人的 Token"></label>
-      <p>连接后会替换它原来的 Webhook。提交同一新增机器人的新 Token 可更新绑定。</p>
-      <button class="primary wide">连接并设置 Webhook</button>
+      <label>BotFather Token<input id="token" type="password" required autocomplete="off" placeholder="Tempel token bot baru"></label>
+      <p>Menghubungkan akan mengganti webhook lamanya. Mengirim token baru untuk bot yang sama memperbarui ikatan.</p>
+      <button class="primary wide">Hubungkan & atur webhook</button>
     </form>
   </div>
   <div id="guide" hidden>
-    <button id="showKey" class="wide">查看接入密钥</button>
+    <button id="showKey" class="wide">Lihat kunci akses</button>
     <div id="secretArea" hidden>
       <p id="keyNote"></p>
-      <div class="copy" id="keyRow"><input readonly id="key" aria-label="接入密钥" autocomplete="off"><button id="copyKey">复制密钥</button></div>
-      <div class="actions"><button id="editKey">修改密钥</button></div>
+      <div class="copy" id="keyRow"><input readonly id="key" aria-label="Kunci akses" autocomplete="off"><button id="copyKey">Salin kunci</button></div>
+      <div class="actions"><button id="editKey">Ubah kunci</button></div>
       <form id="keyForm" hidden>
-        <label>新密钥<input id="newKey" autocomplete="off" minlength="16" maxlength="128" required placeholder="16 至 128 位，建议使用随机值"></label>
-        <small>可用字母、数字及 . _ ~ + / -。保存后旧密钥立即失效。</small>
-        <div class="actions"><button type="button" id="cancelKey">取消</button><button class="primary">保存新密钥</button></div>
+        <label>Kunci baru<input id="newKey" autocomplete="off" minlength="16" maxlength="128" required placeholder="16–128 karakter, disarankan acak"></label>
+        <small>Boleh huruf, angka, dan . _ ~ + / -. Setelah disimpan kunci lama langsung tidak berlaku.</small>
+        <div class="actions"><button type="button" id="cancelKey">Batal</button><button class="primary">Simpan kunci baru</button></div>
       </form>
     </div>
-    <p>新建 Muse 默认开启无密钥检测，供无法使用凭据的钩子查询任务。知道检测编号的人可以看到是否有待领任务，无法读取或领取消息。关闭后旧编号失效。</p>
-    <button id="toggleSignal" class="wide">开启无密钥检测</button>
+    <p>Muse baru bawaan-nya mengaktifkan cek tanpa kunci, untuk hook yang tidak bisa memakai kredensial. Siapa pun yang tahu nomor cek bisa melihat ada tidaknya tugas menunggu, tapi tidak bisa membaca/mengambil pesan. Mematikan membuat nomor lama tidak berlaku.</p>
+    <button id="toggleSignal" class="wide">Aktifkan cek tanpa kunci</button>
     <p id="guideMode"></p>
-    <textarea readonly id="instructions" rows="10" aria-label="接入说明"></textarea>
-    <button id="copyGuide" class="primary wide">复制接入说明</button>
+    <textarea readonly id="instructions" rows="10" aria-label="Petunjuk akses"></textarea>
+    <button id="copyGuide" class="primary wide">Salin petunjuk akses</button>
   </div>
-  <div id="confirmPanel" hidden><p id="question"></p><div class="actions"><button id="cancel">取消</button><button id="yes" class="primary">确认</button></div></div>
+  <div id="confirmPanel" hidden><p id="question"></p><div class="actions"><button id="cancel">Batal</button><button id="yes" class="primary">Konfirmasi</button></div></div>
   <p id="modalStatus" role="status"></p>
   <p id="modalError" class="error" role="alert"></p>
 </dialog>

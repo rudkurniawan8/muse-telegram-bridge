@@ -6,11 +6,11 @@ const node = (tag, text, className = "") => {
   return item;
 };
 const roles = {
-  creator: "群主", administrator: "管理员", member: "普通成员", restricted: "受限成员",
-  left: "已退出", kicked: "已移除", unknown: "待探测", unavailable: "无法访问",
+  creator: "Pemilik grup", administrator: "Admin", member: "Anggota biasa", restricted: "Anggota terbatas",
+  left: "Sudah keluar", kicked: "Sudah dikeluarkan", unknown: "belum terdeteksi", unavailable: "Tidak bisa diakses",
 };
-const actions = { delete:"删除当前消息", mute:"禁言 1 小时", ban:"封禁发言人" };
-export const groupName = g => g.title || "群聊 " + g.chat_id;
+const actions = { delete:"Hapus pesan ini", mute:"Mute 1 jam", ban:"Ban pengirim" };
+export const groupName = g => g.title || "Grup " + g.chat_id;
 
 export function choice(value, name, checked, detail) {
   const label = node("label", "", "choice");
@@ -41,14 +41,14 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
   $("editRules").onclick = () => { view("rules"); $("groupRules").focus(); };
   $("groupPrompt").oninput = $("groupRules").oninput = markDirty;
   $("ruleTemplate").onclick = () => {
-    if ($("groupRules").value && !confirm("替换当前群规？")) return;
-    $("groupRules").value = "允许正常讨论和分享相关链接。明确的刷单、博彩推广可删除。不要因发言包含链接、引用广告或举报他人而处罚。无法确认时交由人工判断。";
+    if ($("groupRules").value && !confirm("Ganti aturan grup saat ini?")) return;
+    $("groupRules").value = "Diskusi normal dan berbagi tautan terkait boleh. Promosi order fiktif/judi yang jelas boleh dihapus. Jangan hukum hanya karena pesan berisi tautan, mengutip iklan, atau melaporkan orang lain. Bila ragu, serahkan ke manusia.";
     markDirty();
   };
 
   async function loadLog() {
     const log = $("modLog");
-    const loading = node("p", "正在读取近期操作…");
+    const loading = node("p", "Membaca tindakan terakhir…");
     log.replaceChildren(loading);
     $("loadLog").disabled = true;
     let entries;
@@ -57,23 +57,23 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
       entries = result.entries;
     } catch (error) {
       loading.className = "error";
-      loading.textContent = "记录加载失败，请刷新重试。" + error.message;
+      loading.textContent = "Catatan gagal dimuat; segarkan dan coba lagi. " + error.message;
       return;
     } finally {
       if (loading.isConnected) $("loadLog").disabled = false;
     }
     if (!loading.isConnected) return;
-    const statuses = { success:"已执行", failed:"执行失败", unknown:"结果未确认" };
+    const statuses = { success:"Terlaksana", failed:"Gagal", unknown:"Hasil belum pasti" };
     log.replaceChildren(...entries.map(item => {
       const line = node("article", "");
       line.append(node("b", [item.muse_name, actions[item.action], statuses[item.outcome]].join(" · ")),
-        node("small", [new Date(item.created*1000).toLocaleString("zh-CN"), "目标用户 " + item.user_id,
-          item.actor_id && "发令者 " + item.actor_id, (item.actor_id ? "指令 " : "消息 ") + item.message_id,
-          item.target_message_id && "目标消息 " + item.target_message_id].filter(Boolean).join(" · ")),
+        node("small", [new Date(item.created*1000).toLocaleString("id-ID"), "Pengguna target " + item.user_id,
+          item.actor_id && "Pemberi perintah " + item.actor_id, (item.actor_id ? "Perintah " : "Pesan ") + item.message_id,
+          item.target_message_id && "Pesan target " + item.target_message_id].filter(Boolean).join(" · ")),
         node("p", item.reason));
       return line;
     }));
-    if (!entries.length) log.append(node("p", "本群暂无操作记录。"));
+    if (!entries.length) log.append(node("p", "Belum ada catatan tindakan di grup ini."));
   }
   $("loadLog").onclick = loadLog;
 
@@ -84,10 +84,10 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
     if (!muse) { $("banWarning").hidden = true; return; }
     const rights = membership(muse.bot_id);
     for (const [key, name] of Object.entries(actions)) {
-      const missing = key === "delete" ? !rights?.can_delete && "需要删除消息权限" :
-        key === "mute" && group.chat_type !== "supergroup" ? "仅超级群支持" :
-        !rights?.can_restrict && "需要限制成员权限";
-      const label = choice(key, name, !missing && active.includes(key), missing || "已获得 Telegram 权限");
+      const missing = key === "delete" ? !rights?.can_delete && "Butuh izin hapus pesan" :
+        key === "mute" && group.chat_type !== "supergroup" ? "Hanya supergroup" :
+        !rights?.can_restrict && "Butuh izin membatasi anggota";
+      const label = choice(key, name, !missing && active.includes(key), missing || "Izin Telegram sudah ada");
       label.querySelector("input").disabled = Boolean(missing);
       $("guardActions").append(label);
     }
@@ -96,20 +96,20 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
   function renderGuard(id, active) {
     const full = mode !== "solo" && $("reading").value === "all";
     const select = $("moderator");
-    select.replaceChildren(new Option("关闭智能群管", ""));
+    select.replaceChildren(new Option("Matikan moderasi pintar", ""));
     const ids = selected();
     for (const m of state.muses) {
       const info = membership(m.bot_id);
-      const reason = !full ? "未开启全部群消息" : !ids.includes(m.id) ? "未参与本群" :
-        !info?.can_send || !info.read_all || !(info.can_delete || info.can_restrict) ? "缺少管理权限" : "";
+      const reason = !full ? "Semua pesan grup belum aktif" : !ids.includes(m.id) ? "Tidak ikut grup ini" :
+        !info?.can_send || !info.read_all || !(info.can_delete || info.can_restrict) ? "Izin admin kurang" : "";
       const bot = state.channels.find(c => c.id === m.bot_id);
       const option = new Option(m.name + " · @" + bot.username + (reason ? " · " + reason : ""), m.id);
       option.disabled = Boolean(reason);
       select.add(option);
     }
     select.value = id || "";
-    $("guardHint").textContent = !full ? "请先在「接话与权限」选择自由接话或自动讨论，并开启全部群消息。" :
-      "请选择已参与本群的管理员。授权后请刷新权限，并在「提示词与群规」写明处理条件。";
+    $("guardHint").textContent = !full ? "Di “Balasan & izin”, pilih balas bebas atau diskusi otomatis dan aktifkan semua pesan grup dulu." :
+      "Pilih admin yang ikut grup ini. Setelah memberi izin, segarkan izin dan tulis syarat penanganan di “Prompt & aturan grup”.";
     renderActions(active);
   }
   $("moderator").onchange = () => { renderActions([]); markDirty(); };
@@ -122,8 +122,8 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
     $("discussion").hidden = mode !== "auto";
     const full = $("reading").value === "all";
     $("readInfo").textContent = full
-      ? "需至少一位机器人是管理员，或已关闭隐私模式并重新入群。保留同话题最近 20 条获准读取的群消息作为上下文，最多回看 6 小时。普通消息也会唤醒助手，可选择不发言。桥外机器人还需 Telegram 投递其消息。"
-      : "只有提及或回复机器人时才会触发。其他成员的日常聊天不会加入上下文。";
+      ? "Minimal satu bot harus admin, atau mode privasi dimatikan lalu masuk ulang grup. 20 pesan grup terakhir yang boleh dibaca dalam topik sama disimpan sebagai konteks, maks lihat balik 6 jam. Pesan biasa juga membangunkan asisten; boleh memilih diam. Bot di luar bridge butuh Telegram mengantar pesannya."
+      : "Hanya terpicu saat bot di-mention atau dibalas. Obrolan harian anggota lain tidak masuk konteks.";
     for (const button of $("modes").children) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
     $("sequence").replaceChildren();
     if (mode === "auto" && members.length >= 2) {
@@ -132,12 +132,12 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
         $("sequence").append(node("b", members[i % members.length].name));
       }
     }
-    let hint = "群内仍需用户 @ 或回复机器人。";
-    if (mode !== "solo" && members.length < (mode === "auto" ? 2 : 1)) hint = mode === "auto" ? "请选择至少两位助手。" : "请选择参与助手。";
-    else if (mode !== "solo" && full && !members.some(m => membership(m.bot_id)?.read_all && membership(m.bot_id)?.can_send)) hint = "尚无参与者能读取普通群消息并发言，请授权后刷新权限。";
-    else if (mode === "auto" && members.some(m => !membership(m.bot_id)?.can_send)) hint = "先刷新权限，确认每位参与者都可发言。";
-    else if (mode !== "solo" && full) hint = "无需 @，普通消息也会消耗 Muse 额度。";
-    if (group.turns || group.full_chat) hint += " 保存会取消尚未发出的接话任务。";
+    let hint = "Di grup, pengguna tetap harus @ atau membalas bot.";
+    if (mode !== "solo" && members.length < (mode === "auto" ? 2 : 1)) hint = mode === "auto" ? "Pilih minimal dua asisten." : "Pilih asisten peserta.";
+    else if (mode !== "solo" && full && !members.some(m => membership(m.bot_id)?.read_all && membership(m.bot_id)?.can_send)) hint = "Belum ada peserta yang bisa membaca pesan grup biasa dan bicara; beri izin lalu segarkan izin.";
+    else if (mode === "auto" && members.some(m => !membership(m.bot_id)?.can_send)) hint = "Segarkan izin dulu, pastikan tiap peserta bisa bicara.";
+    else if (mode !== "solo" && full) hint = "Tanpa @; pesan biasa juga memakai kuota Muse.";
+    if (group.turns || group.full_chat) hint += " Menyimpan membatalkan tugas balasan yang belum terkirim.";
     $("groupHint").textContent = hint;
     renderGuard($("moderator").value, checkedActions());
   }
@@ -148,42 +148,42 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
       const info = membership(bot.id);
       const row = node("div", "", "rightRow");
       const title = node("b", "@" + bot.username);
-      title.append(node("small", roles[info?.status] || "未确认入群"));
+      title.append(node("small", roles[info?.status] || "Keanggotaan belum pasti"));
       const tags = node("div", "", "tags");
       if (info?.can_send != null && !["left", "kicked"].includes(info.status)) {
-        for (const [key, yes, no] of [["can_send","可发言","禁言"],["can_photo","图片","禁图片"],
-          ["can_document","文档","禁文档"],["read_all","可读普通群消息","隐私模式"]]) {
+        for (const [key, yes, no] of [["can_send","Bisa bicara","Mute"],["can_photo","Gambar","Gambar dilarang"],
+          ["can_document","Dokumen","Dokumen dilarang"],["read_all","Bisa baca pesan grup biasa","Mode privasi"]]) {
           tags.append(node("span", info[key] ? yes : no, info[key] ? "allowed" : ""));
         }
-        if (info.can_delete) tags.append(node("span", "可删消息", "allowed"));
-        if (info.can_restrict) tags.append(node("span", "可限制成员", "allowed"));
-      } else tags.append(node("small", info?.status === "unavailable" ? "请核对成员身份" : "暂无权限数据"));
-      row.append(title, tags, node("small", info?.checked ? new Date(info.checked * 1000).toLocaleString("zh-CN",
-        { month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit" }) : "待刷新"));
+        if (info.can_delete) tags.append(node("span", "Bisa hapus pesan", "allowed"));
+        if (info.can_restrict) tags.append(node("span", "Bisa batasi anggota", "allowed"));
+      } else tags.append(node("small", info?.status === "unavailable" ? "Periksa status anggota" : "Belum ada data izin"));
+      row.append(title, tags, node("small", info?.checked ? new Date(info.checked * 1000).toLocaleString("id-ID",
+        { month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit" }) : "belum disegarkan"));
       $("botRights").append(row);
     }
-    if (!state.channels.length) $("botRights").textContent = "请先连接 Telegram 机器人。";
+    if (!state.channels.length) $("botRights").textContent = "Hubungkan bot Telegram dulu.";
   }
 
   function renderMembers() {
     $("speakers").replaceChildren();
     for (const m of state.muses) {
       const bot = state.channels.find(c => c.id === m.bot_id);
-      const unavailable = !m.enabled ? "已暂停" : m.groups_mode === "off" ? "群聊关闭" :
-        m.groups.length && !m.groups.includes(String(group.chat_id)) ? "未开放本群" : "";
+      const unavailable = !m.enabled ? "Jeda" : m.groups_mode === "off" ? "Grup mati" :
+        m.groups.length && !m.groups.includes(String(group.chat_id)) ? "Grup ini belum dibuka" : "";
       const label = choice(m.id, m.name, !unavailable && participates(m, group),
-        "@" + bot.username + " · " + (unavailable || (m.groups_mode === "list" ? "仅白名单" : "全群可用")));
+        "@" + bot.username + " · " + (unavailable || (m.groups_mode === "list" ? "Whitelist saja" : "Semua grup boleh")));
       label.querySelector("input").disabled = Boolean(unavailable);
       const row = node("div", "", "member");
       row.append(label);
       if (unavailable) {
-        const link = node("button", "调整访问", "link");
+        const link = node("button", "Atur akses", "link");
         link.onclick = () => access(m);
         row.append(link);
       }
       $("speakers").append(row);
     }
-    if (!state.muses.length) $("speakers").textContent = "请先创建 Muse。";
+    if (!state.muses.length) $("speakers").textContent = "Buat Muse dulu.";
   }
 
   function open(g) {
@@ -194,8 +194,8 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
     $("chatList").replaceChildren(...state.groups.map(item => {
       const button = node("button", "");
       const title = node("span", groupName(item));
-      const summary = { solo:"独立回复", context:item.full_chat ? "自由接话" : "互看回复", auto:"自动讨论" }[currentMode(item)];
-      title.append(node("small", summary + (item.moderator_id ? " · 已设群管" : "")));
+      const summary = { solo:"Balas mandiri", context:item.full_chat ? "Balas bebas" : "Saling lihat balasan", auto:"Diskusi otomatis" }[currentMode(item)];
+      title.append(node("small", summary + (item.moderator_id ? " · moderator terpasang" : "")));
       button.append(title);
       button.setAttribute("aria-current", String(item === g));
       button.onclick = () => { if (!scanning && item !== group && canLeave()) open(item); };
@@ -209,14 +209,14 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
       const command = "/muse_scan@" + c.username;
       const button = node("button", command);
       button.onclick = async () => {
-        try { await navigator.clipboard.writeText(command); notice("命令已复制"); }
-        catch { notice("请手动复制命令"); }
+        try { await navigator.clipboard.writeText(command); notice("Perintah tersalin"); }
+        catch { notice("Salin perintah manual"); }
       };
       return button;
     }));
     if (!g) return;
     $("chatTitle").textContent = groupName(g);
-    $("chatId").textContent = (g.chat_type === "supergroup" ? "超级群" : "群聊") + " · ID " + g.chat_id;
+    $("chatId").textContent = (g.chat_type === "supergroup" ? "Supergroup" : "Grup") + " · ID " + g.chat_id;
     $("groupPrompt").value = g.prompt || "";
     $("groupRules").value = g.rules || "";
     $("modLog").replaceChildren();
@@ -251,13 +251,13 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
     scanning = true;
     const status = $("scanStatus");
     status.hidden = false;
-    status.textContent = "正在检查已连接的机器人…";
+    status.textContent = "Memeriksa bot terhubung…";
     const locked = ["groupDetail","manualGroup","myMuses","bots","scan","startScan"];
     for (const key of locked) $(key).inert = true;
     try {
       const latest = await api("state");
       const bots = latest.channels.filter(c => c.connected);
-      if (!bots.length) { status.textContent = "请先连接 Telegram 机器人。"; return; }
+      if (!bots.length) { status.textContent = "Hubungkan bot Telegram dulu."; return; }
       const ids = id ? [id] : latest.groups.map(g => g.chat_id);
       let done = 0, failures = 0;
       const found = new Set();
@@ -271,14 +271,14 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
             const result = await api("probe", { chat_id, bot_id: bot.id });
             if (result.found) found.add(chat_id);
           } catch { failures++; }
-          status.textContent = "正在核对机器人权限 · " + (++done) + " / " + (bots.length * ids.length);
+          status.textContent = "Memeriksa izin bot · " + (++done) + " / " + (bots.length * ids.length);
         }
       }));
       await reload(id ?? group?.chat_id);
-      status.textContent = (ids.length ? "已确认加入 " + found.size + " 个群聊。" : "还没有群聊记录，请在群里发送下方识别命令。") +
-        (failures ? "有 " + failures + " 项检查失败，请核对机器人绑定后重试。" : "");
+      status.textContent = (ids.length ? "Terkonfirmasi bergabung di " + found.size + " grup." : "Belum ada catatan grup; kirim perintah pengenal di bawah di grup.") +
+        (failures ? "Ada " + failures + " pemeriksaan gagal; periksa ikatan bot lalu coba lagi." : "");
     } catch (error) {
-      status.textContent = "群聊探测未完成，请重新探测。";
+      status.textContent = "Deteksi grup belum selesai; deteksi ulang.";
       throw error;
     } finally {
       for (const key of locked) $(key).inert = false;
@@ -296,7 +296,7 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
       view("chat");
       const next = $("speakers").querySelector("input:enabled:not(:checked),button");
       (next || $("reading")).focus();
-      throw new Error(participants.length ? "讨论需要至少两位助手" : "请选择参与助手");
+      throw new Error(participants.length ? "Diskusi butuh minimal dua asisten" : "Pilih asisten peserta");
     }
     const turns = mode === "auto" ? Number($("turns").value) : 0;
     const full_chat = mode !== "solo" && $("reading").value === "all";
@@ -306,22 +306,22 @@ export function groupPanel({ api, action, notice, canLeave, show, markDirty, acc
     if (moderator_id && (!full_chat || !participants.includes(moderator_id))) {
       view("guard");
       $("moderator").focus();
-      throw new Error("值班助手需要参与全部群消息，请调整参与者或关闭智能群管");
+      throw new Error("Asisten jaga harus ikut semua pesan grup; atur peserta atau matikan moderasi pintar");
     }
     if (moderator_id && !rules.trim()) {
       $("editRules").click();
-      throw new Error("请先写明群规与处理方式");
+      throw new Error("Tulis aturan grup dan penanganannya dulu");
     }
     if (moderator_id && !actions.length) {
       view("guard");
       ($("guardActions").querySelector("input:enabled") || $("moderator")).focus();
-      throw new Error("请选择群管操作或关闭智能群管");
+      throw new Error("Pilih tindakan moderasi atau matikan moderasi pintar");
     }
     if (actions.includes("ban") && (moderator_id !== group.moderator_id || !group.actions.includes("ban")) &&
-        !confirm("允许这位 Muse 自主封禁发言人？超级群会同时清除该成员的历史消息，无法恢复。")) return;
+        !confirm("Izinkan Muse ini mem-ban pengirim sendiri? Supergroup juga menghapus riwayat pesan anggota itu, tidak bisa dipulihkan.")) return;
     await api("group", { chat_id: group.chat_id, turns, participants, full_chat, prompt, rules, moderator_id, actions });
     await reload(group.chat_id);
-    notice("群聊设置已保存");
+    notice("Pengaturan grup tersimpan");
   });
   $("applyGroup").onclick = () => $("saveGroup").click();
 }
